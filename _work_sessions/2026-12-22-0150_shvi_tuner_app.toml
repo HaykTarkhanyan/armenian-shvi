@@ -8,7 +8,20 @@ done = [
   "Built the page: guided test of 10 notes, upper octave test of 5 notes, live tuner",
   "Tested the measuring logic and the built page on generated flute audio",
 ]
-pending = ["Try it on the real shvi. So far it has only heard generated audio"]
+pending = ["Repeat the test on the real shvi. The first take was unsteady, and hole 1 was not measured"]
 next = ["Check a thin line on the back of the shvi, which may be a hairline crack"]
 files = ["src/core.js", "src/flute.js", "src/app.js", "src/index.html", "src/style.css", "build.mjs", "tests/", "docs/index.html"]
 notes = "Choices and reasons are in DECISIONS.md."
+
+# First take on the real shvi, 2026-12-22 about 02:15. hz, and wobble in cents
+# (half the range that holds the middle 80 % of the readings).
+[first_take]
+all = [516.97, 4.4]
+8 = [546.44, 9.5]
+7 = [598.01, 6.3]
+6 = [664.23, 13.5]
+5 = [716.37, 12.0]
+4 = [782.84, 15.2]
+3 = [889.64, 13.5]
+2 = [964.44, 18.4]
+T = [1074.19, 12.0]

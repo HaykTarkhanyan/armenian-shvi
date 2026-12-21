@@ -5,6 +5,7 @@ import {
 import { drawFlute, setAir } from "./flute.js";
 
 const WINDOW = 4096;
+const ENOUGH = 5; // notes needed before a result means anything
 const UPPER_IDS = ["8", "7", "6", "5", "4"]; // the shvi reaches about an octave and a half
 
 const $ = (id) => document.getElementById(id);
@@ -257,18 +258,20 @@ function renderStage() {
       <p id="hold-text">Listening...</p>
       <div class="actions">
         ${run.i > 0 ? '<button data-do="back" class="quiet">Back</button>' : ""}
-        ${run.octave === "high" && !single ? '<button data-do="skip" class="quiet">Skip this note</button>' : ""}
+        ${!single ? '<button data-do="skip" class="quiet">Skip this note</button>' : ""}
         <button data-do="stop" class="quiet">Stop the test</button>
       </div>`;
     return;
   }
 
-  if (low.size === steps.length) {
-    const missing = UPPER_IDS.some((id) => !high.has(id));
+  if (low.size >= ENOUGH) {
+    const missing = UPPER_IDS.every((id) => low.has(id)) && UPPER_IDS.some((id) => !high.has(id));
+    const left = steps.length - low.size;
     stage.innerHTML = `
-      <p>All ${steps.length} notes are measured.${missing ? " You can also check 5 notes of the upper octave, the ones you get by blowing harder." : ""}</p>
+      <p>${left ? `${low.size} of ${steps.length}` : `All ${steps.length}`} notes are measured.${missing ? " You can also check 5 notes of the upper octave, the ones you get by blowing harder." : ""}</p>
       <div class="actions">
-        ${missing ? '<button data-do="upper">Test the upper octave</button>' : ""}
+        ${left ? `<button data-do="resume">Measure the missing ${left === 1 ? "note" : `${left} notes`}</button>` : ""}
+        ${missing ? `<button data-do="upper" class="${left ? "quiet" : ""}">Test the upper octave</button>` : ""}
         <button data-do="clear" class="quiet">Clear and start over</button>
       </div>`;
     return;
@@ -315,6 +318,7 @@ const ACTIONS = {
   stop() {
     run = null;
     renderStage();
+    renderReport();
   },
   clear() {
     low = new Map();
@@ -373,16 +377,21 @@ function advice(rows) {
 
 function renderReport() {
   const box = $("report");
-  const notes = steps.filter((s) => low.has(s.id)).map((s) => ({ id: s.id, ...low.get(s.id) }));
-  if (notes.length < steps.length) {
+  const notes = steps.map((s, step) => ({ id: s.id, step, ...low.get(s.id) })).filter((n) => n.hz);
+  const testing = run && run.octave === "low" && run.ids.length > 1;
+  if (testing || notes.length < ENOUGH) {
     box.innerHTML = notes.length
-      ? `<p>${notes.length} of ${steps.length} notes measured. The result appears when all of them are in.</p>`
+      ? `<p>${notes.length} of ${steps.length} notes measured. ${
+          testing ? "The result appears when the test ends or you stop it." : `A result needs at least ${ENOUGH}.`
+        }</p>`
       : "<p>Nothing measured yet. Run the tuning test and the result appears here.</p>";
     return;
   }
   const a = analyse(notes);
   const key = a.home
     ? `It is a shvi in <b>${a.home.letter}</b> (${a.home.solfege}). A major scale starts from the note with ${holesText(stepOf(a.home.id))}.`
+    : notes.length < steps.length
+    ? `Too many notes are missing to tell the key. The lowest one measured is <b>${a.rows[0].label}</b> (${a.rows[0].solfege}).`
     : `No clear key: the notes do not follow a major scale from any of the low notes. The lowest note is <b>${a.rows[0].label}</b> (${a.rows[0].solfege}).`;
 
   const rows = [...a.rows].reverse().map((r) => `

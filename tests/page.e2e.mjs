@@ -114,6 +114,28 @@ const scenarios = {
     await browser.close();
   },
 
+  async "skipping a note and stopping early"() {
+    const audio = render([...low.slice(0, 3), { ...low[3], gap: 1.5 }, low[5], low[6]], { lead: 1 });
+    const { browser, page, errors, shot } = await open("partial", { audio, viewport: { width: 1280, height: 860 } });
+    const waitForNote = (n) =>
+      page.waitForFunction((n) => document.querySelector(".step")?.textContent.startsWith(`Note ${n} `), n, { timeout: 20000 });
+    await page.click('[data-do="start"]');
+    await waitForNote(5);
+    await page.click('[data-do="skip"]');
+    await waitForNote(8);
+    assert.match(await page.textContent("#report"), /^6 of 10 notes measured/);
+    await page.click('[data-do="stop"]');
+    assert.match(await page.textContent("#stage"), /6 of 10 notes are measured/);
+    assert.match(await page.textContent("#key"), /shvi in D \(re\)/);
+    const t = await readTable(page, "low-table");
+    assert.deepEqual(Object.keys(t).sort(), ["3", "4", "6", "7", "8", "all"]);
+    near(t["3"].off, -15, 3, "hole 3");
+    await shot("1_result");
+    lap("partial: done");
+    assert.deepEqual(errors, []);
+    await browser.close();
+  },
+
   async "microphone refused"() {
     const { browser, page, errors, shot } = await open("refused", { viewport: { width: 1280, height: 860 } });
     await page.click('[data-do="start"]');

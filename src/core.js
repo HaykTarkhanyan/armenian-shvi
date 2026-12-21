@@ -145,7 +145,8 @@ export function rate(off) {
 
 const MAJOR = [2, 4, 5, 7, 9];
 
-// notes: [{ id, hz, wobble }], lowest first
+// notes: [{ id, step, hz, wobble }], lowest first. step is the place in fingerings(),
+// so notes may be missing.
 export function analyse(notes) {
   const cents = notes.map((n) => hzToCents(n.hz));
   const shift = commonShift(cents);
@@ -156,10 +157,13 @@ export function analyse(notes) {
   });
 
   // Home note: the low note from which the next five follow a major scale.
-  const home = [1, 0, 2, 3].find((k) =>
-    MAJOR.every((step, j) => rows[k + 1 + j] && rows[k + 1 + j].semitone - rows[k].semitone === step),
-  );
+  // One of the five may be missing.
+  const at = new Map(rows.map((r) => [r.step, r]));
+  const home = [1, 0, 2, 3].find((k) => {
+    const next = MAJOR.map((up, j) => [at.get(k + 1 + j), up]).filter(([r]) => r);
+    return at.has(k) && next.length >= 4 && next.every(([r, up]) => r.semitone - at.get(k).semitone === up);
+  });
 
   const count = (r) => rows.filter((x) => x.rating === r).length;
-  return { shift, rows, home: home === undefined ? null : rows[home], slight: count("slight"), bad: count("bad") };
+  return { shift, rows, home: at.get(home) ?? null, slight: count("slight"), bad: count("bad") };
 }

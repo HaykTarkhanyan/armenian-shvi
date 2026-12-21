@@ -96,7 +96,7 @@ test("whole chain: audio of a known shvi in, the right diagnosis out", () => {
   const notes = collect(audio, FAKE_SHVI.notes.length);
   assert.equal(notes.length, FAKE_SHVI.notes.length);
 
-  const result = analyse(notes.map((n, i) => ({ id: FAKE_SHVI.notes[i].id, hz: n.hz, wobble: n.wobble })));
+  const result = analyse(notes.map((n, i) => ({ id: FAKE_SHVI.notes[i].id, step: i, hz: n.hz, wobble: n.wobble })));
   near(result.shift, FAKE_SHVI.shift, 2, "overall shift");
   result.rows.forEach((row, i) => {
     const want = FAKE_SHVI.notes[i];
@@ -110,6 +110,16 @@ test("whole chain: audio of a known shvi in, the right diagnosis out", () => {
 });
 
 test("no key is claimed when the notes follow no major scale", () => {
-  const whole = [74, 76, 78, 80, 82, 84, 86, 88, 90, 92].map((s) => ({ hz: hzOf(s) }));
+  const whole = [74, 76, 78, 80, 82, 84, 86, 88, 90, 92].map((s, step) => ({ step, hz: hzOf(s) }));
   assert.equal(analyse(whole).home, null);
+});
+
+test("the key survives one missing note, not two", () => {
+  const all = FAKE_SHVI.notes.map((n, step) => ({ id: n.id, step, hz: hzOf(n.semitone) }));
+  const without = (...ids) => analyse(all.filter((n) => !ids.includes(n.id))).home?.letter ?? null;
+  assert.equal(without("1"), "D");
+  assert.equal(without("5"), "D");
+  assert.equal(without("all"), "D");
+  assert.equal(without("8"), null, "the home note itself is missing");
+  assert.equal(without("5", "4"), null);
 });

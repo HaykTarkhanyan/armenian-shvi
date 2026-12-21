@@ -15,9 +15,18 @@ pending = [
   "Nobody has played the exercises on a real shvi yet",
   "Only 2 Armenian songs. The PDF of 104 Armenian Folk Songs on IMSLP needs a person to pass the download check",
   "Repeat the tuning test with a steady breath, hole 1 was not measured",
+  "Q14 to Aik: download the IMSLP PDF into new_downloads, then add the songs that fit",
+  "Q15 to Aik: do Karsi Bar and Sirun Akhchik sound right in the app?",
 ]
 next = ["Armenian translation of src/content/en.js", "Lessons on half-covered holes, which open up Garoun, Laz Bar and others"]
 files = ["src/content/", "src/lib/", "src/screens/", "src/ui.jsx", "src/main.jsx", "build.mjs", "tests/", "docs/index.html"]
+commits = [
+  "07fffbe Add shvi tuner: guided tuning test, upper octave test and live tuner",
+  "08a44a1 Show a result from 5 notes up and allow skipping notes",
+  "1237dda Log the first take on the real shvi",
+  "76be53d Grow the tuner into a learning app for the shvi",
+  "5956eea Remove a stray download",
+]
 notes = "The finger split (left hand on T, 1, 2, 3) and the scale of the shvi were not found in any published source. The split follows other flutes with the same holes, the scale comes from the first take below."
 
 # First take on the real shvi, 2026-12-22 about 02:15. hz, and wobble in cents

@@ -1,0 +1,18 @@
+{
+  "name": "armenian-shvi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "test:page": "node tests/page.e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "5.3.1",
+    "pitchy": "4.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

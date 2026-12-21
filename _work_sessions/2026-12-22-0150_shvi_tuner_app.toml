@@ -1,0 +1,14 @@
+title = "Shvi tuner: web page that tests how well a shvi is in tune"
+date = "2026-12-22"
+time = "01:50"
+session_id = "ff2213b6-d866-4c24-b388-3630a98289ce"
+areas = ["src", "tests", "docs"]
+done = [
+  "Read two photos of the shvi: 8 front holes, 1 thumb hole between holes 1 and 2",
+  "Built the page: guided test of 10 notes, upper octave test of 5 notes, live tuner",
+  "Tested the measuring logic and the built page on generated flute audio",
+]
+pending = ["Try it on the real shvi. So far it has only heard generated audio"]
+next = ["Check a thin line on the back of the shvi, which may be a hairline crack"]
+files = ["src/core.js", "src/flute.js", "src/app.js", "src/index.html", "src/style.css", "build.mjs", "tests/", "docs/index.html"]
+notes = "Choices and reasons are in DECISIONS.md."

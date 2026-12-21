@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shvi tuner</title>
+<meta name="description" content="Play each note of your shvi once and see its key and how well it is in tune.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='1' width='10' height='30' rx='3' fill='%23c08146'/%3E%3Ccircle cx='16' cy='11' r='2.6'/%3E%3Ccircle cx='16' cy='18' r='2.6'/%3E%3Ccircle cx='16' cy='25' r='2.6'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Sections">
+    <a href="#test">Tuning test</a>
+    <a href="#result">Result</a>
+    <a href="#tuner">Live tuner</a>
+    <a href="#how">How it measures</a>
+  </nav>
+
+  <aside>
+    <div id="flute"></div>
+    <p class="legend"><span><i class="dot covered"></i>covered</span> <span><i class="dot"></i>open</span> <span><b>T</b> thumb, at the back</span></p>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Shvi tuner</h1>
+      <p>Play each note once. You get the key of your shvi and see which notes are off.</p>
+    </header>
+
+    <p id="alert" role="alert" hidden></p>
+
+    <details open id="test">
+      <summary><h2>Tuning test</h2></summary>
+      <div id="stage"></div>
+    </details>
+
+    <details open id="result">
+      <summary><h2>Result</h2></summary>
+      <div id="report"></div>
+    </details>
+
+    <details open id="tuner">
+      <summary><h2>Live tuner</h2></summary>
+      <div id="live">
+        <p class="note"><span id="t-note">-</span> <span id="t-sol"></span></p>
+        <div class="strip" aria-hidden="true"><i id="t-mark" hidden></i></div>
+        <p id="t-text">Turn on the microphone and play any note.</p>
+        <p id="t-match"></p>
+        <button id="mic" class="quiet" type="button">Turn on the microphone</button>
+      </div>
+    </details>
+
+    <details open id="how">
+      <summary><h2>How it measures</h2></summary>
+      <p>Blowing harder raises every note, so no single reading says much about the shvi. The test finds the one shift that fits most of your notes and reports it as "the whole shvi is flat" or "sharp". What is left over for each note is the error of its hole.</p>
+      <p>Cents are hundredths of a semitone. Within 10 cents counts as in tune, 11 to 20 as slightly off, more than 20 as off. Your breath alone can move a note by 10 cents or more, so measure a bad note again before you blame the shvi.</p>
+      <p>Notes are compared with equal temperament, the piano's tuning, at A = 440 Hz. Some traditional tunings place a few notes elsewhere on purpose, and the test will show those as off.</p>
+      <p>Play in a quiet room, after 2 or 3 minutes of warming up, because a cold shvi sounds flat. The sound is analysed on your device. It is never recorded or sent anywhere.</p>
+      <p>In German note names, B is called H and Bb is called B.</p>
+    </details>
+  </main>
+</div>
+<script>/*JS*/</script>
+</body>
+</html>

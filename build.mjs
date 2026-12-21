@@ -6,7 +6,9 @@ import { build } from "esbuild";
 const read = (path, enc = "utf8") => readFileSync(new URL(path, import.meta.url), enc);
 
 const bundle = await build({
-  entryPoints: ["src/app.js"],
+  entryPoints: ["src/main.jsx"],
+  jsx: "automatic",
+  jsxImportSource: "preact",
   bundle: true,
   minify: true,
   format: "iife",

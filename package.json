@@ -4,12 +4,14 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test tests/core.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/listen.test.mjs tests/songs.test.mjs",
     "test:page": "node tests/page.e2e.mjs"
   },
   "dependencies": {
     "@fontsource/alegreya-sans": "5.3.1",
-    "pitchy": "4.1.0"
+    "abcjs": "6.7.3",
+    "pitchy": "4.1.0",
+    "preact": "11.3.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

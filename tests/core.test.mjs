@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { PitchDetector } from "pitchy";
 import {
   MAX_HZ, MIN_HZ, NoteCollector, analyse, checkStep, checkUpper, commonShift, fingerings, nearestNote, rate,
-} from "../src/core.js";
+} from "../src/lib/core.js";
 import { FAKE_SHVI, SAMPLE_RATE, hzOf, render } from "./synth.mjs";
 
 const WINDOW = 4096;
